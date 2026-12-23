@@ -109,48 +109,48 @@ Kernel
 \midrule
 Dense scalar
 & 0.25
-& 575.4
-& \blank[1.5cm] \\
+& 571.3
+& 0.096 \\
 
 Dense tiled with NEON and OpenMP
 & 0.44
-& 83.9
-& \blank[1.5cm] \\
+& 81.3
+& 0.194 \\
 
 Sparse scalar
 & 0.40
-& 98.4
-& \blank[1.5cm] \\
+& 99.3
+& 0.036 \\
 
 Sparse NEON
 & 0.40
-& 37.9
-& 0.1 \\
+& 47.4
+& 0.012 \\
 
 Sparse tiled
 & 0.98
-& 49.7
-& 0.0 \\
+& 50.5
+& 0.020 \\
 
 Sparse OpenMP (2 threads)
 & 0.40
 & 47.5
-& \blank[1.5cm] \\
+& 0.051 \\
 
 Sparse OpenMP (4 threads)
 & 0.40
-& 35.9
-& \blank[1.5cm] \\
+& 24.4
+& 0.148 \\
 
 Sparse Combined (2 threads)
 & 0.98
 & 18.1
-& 0.1 \\
+& 0.014 \\
 
 Sparse Combined (4 threads)
 & 0.98
 & 9.2
-& \blank[1.5cm] \\
+& 0.091 \\
 
 \bottomrule
 \end{tabularx}

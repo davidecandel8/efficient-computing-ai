@@ -1,0 +1,35 @@
+ES1
+
+Una volta completati entrambi i file (scalar e SIMD)
+
+1 Assicurati che i test passino
+    make src/vector_add/test_kernel
+    /src/vector_add/test_kernel
+
+2 Apri benchmark.c e imposta lenght = 1024
+
+3 Compila ed esegui il benchmark
+    make vector_add 
+    ./src/vector_add/benchmark
+
+    NB il comando make vector_add esegue:
+    gcc -O0 -Wall -Wextra -std=c11 -mcpu=cortex-a72 -Iinclude -c src/vector_add/vector_add.c -o src/vector_add/vector_add.o
+
+
+4 Salva i risultati di entrambi i metodi e calcola speedup = tempoScalar/tempoSIMD
+
+ripet step 2,3,4 anche  per lenght = 16384 e lenght = 1048576
+
+
+Confronto fra -O0 e -O3
+
+gcc -O0 -Wall -Wextra -std=c11 -mcpu=cortex-a72 -Iinclude -S src/vector_add/vector_add.c -o vector_add_O0.s
+gcc -O3 -Wall -Wextra -std=c11 -mcpu=cortex-a72 -Iinclude -S src/vector_add/vector_add.c -o vector_add_O3.s
+
+Observation: -O3 enables many optimizations automatically, including transformations 
+related to loop optimization, vectorization, instruction scheduling, and data movement. 
+We will cover only a subset of them. In the rest of the lab, 
+we will always use -O0 so that you can implement and measure each introduced 
+optimization explicitly. 
+Teniamo solo l'ottimizzazione che aggiungiamo noi nel codice (-O0)
+senza quelle automatiche del compiler (-O3)
